@@ -1,6 +1,11 @@
 name: mruby on YABM CI
 
-on: [push]
+#on: [push]
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   # This workflow contains a single job called "build"
