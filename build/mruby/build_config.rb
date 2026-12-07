@@ -36,7 +36,6 @@ MRuby::CrossBuild.new('rtl8198') do |conf|
 
   conf.gem :github => 'yamori813/mruby-yabm'
   conf.gem :github => 'yamori813/mruby-simplehttp'
-#  conf.gem :github => 'yamori813/mruby-simplehttp'
 # use in mruby-simplehttp'
   conf.gem :core => "mruby-string-ext"
 end
