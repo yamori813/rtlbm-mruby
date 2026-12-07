@@ -1,10 +1,8 @@
 name: mruby on YABM CI
 
 #on: [push]
-'on':
+on:
   push:
-    branches:
-      - main
   workflow_dispatch:
 
 jobs:
