@@ -1,6 +1,6 @@
 #!/bin/sh
 
-MRUBYVER=4.0.0
+MRUBYVER=4.1.1
 
 OS=`uname -s`
 
@@ -24,6 +24,6 @@ if [ ! -e bearssl-0.6.tar.gz ]; then
 ${CMD} https://bearssl.org/bearssl-0.6.tar.gz
 fi
 
-if [ ! -e ${MRUBYVER}.tar.gz ]; then
-${CMD} https://github.com/mruby/mruby/archive/refs/tags/${MRUBYVER}.tar.gz
+if [ ! -e mruby-${MRUBYVER}.tar.gz ]; then
+${CMD} https://github.com/mruby/mruby/releases/download/${MRUBYVER}/mruby-${MRUBYVER}.tar.gz
 fi
