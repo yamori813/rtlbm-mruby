@@ -11,6 +11,9 @@ jobs:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
     - uses: actions/checkout@v5
@@ -42,8 +45,14 @@ jobs:
       run: cd rtlbm-mruby/build;./mkmruby.sh
     - name: make allvm
       run: cd rtlbm-mruby;./mkallvm.sh
-    - name: Archive vm files
-      uses: actions/upload-artifact@v7
+#    - name: Archive vm files
+#      uses: actions/upload-artifact@v7
+#      with:
+#        path: rtlbm-mruby/*.rtl
+    - name: Upload Release Asset
+      uses: svenstaro/upload-release-action@v2
       with:
-        path: rtlbm-mruby/*.rtl
-
+        repo_token: ${{ secrets.GITHUB_TOKEN }}
+        file: rtlbm-mruby/*.rtl
+        tag: ${{ github.ref }}
+        overwrite: true
