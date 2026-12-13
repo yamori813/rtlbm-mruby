@@ -1,4 +1,4 @@
-name: mruby on YABM CI
+name: rtlbm-mruby Release
 
 #on: [push]
 on:
