@@ -1,0 +1,46 @@
+name: mruby on YABM CI
+
+on:
+  push:
+#  workflow_dispatch:
+
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        path: rtlbm-mruby
+    - name: Checkout tools repo
+      uses: actions/checkout@v5
+      with:
+        repository: yamori813/rtl819x-toolchain
+        path: rtl819x-toolchain
+    - name: install 32bit libz.so.1
+      run: sudo apt-get install lib32z1
+    - name: Cache build/work
+      uses: actions/cache@v5
+      with:
+        path: rtlbm-mruby/build/work
+        key: rtlbm-mruby-build-work_newlib-3.0.0.20180831_lwip-2.1.2_bearssl-0.6
+        restore-keys: |
+          rtlbm-mruby-build-work
+    - name: get files
+      run: cd rtlbm-mruby/build;./getfiles.sh
+    - name: make newlib
+      run: cd rtlbm-mruby/build;./mknewlib.sh
+    - name: make lwip
+      run: cd rtlbm-mruby/build;./mklwip.sh
+    - name: make bearssl
+      run: cd rtlbm-mruby/build;./mkbearssl.sh
+    - name: make mruby
+      run: cd rtlbm-mruby/build;./mkmruby.sh
+    - name: make allvm
+      run: cd rtlbm-mruby;./mkallvm.sh
