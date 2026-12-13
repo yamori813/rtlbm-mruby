@@ -53,6 +53,6 @@ jobs:
       uses: svenstaro/upload-release-action@v2
       with:
         repo_token: ${{ secrets.GITHUB_TOKEN }}
-        file: rtlbm-mruby/*.rtl
+        file: rtlbm-mruby/main.rtl
         tag: ${{ github.ref }}
         overwrite: true
