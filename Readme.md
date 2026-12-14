@@ -51,4 +51,4 @@ main_e.rtl --- RTL8196E
 main_8198.rtl --- RTL8198  
 main_sw.rtl --- RTL8197 with SWITCH  
 
-You can get vm file from github workflow artifacts.
+You can get vm file from Release on github.
